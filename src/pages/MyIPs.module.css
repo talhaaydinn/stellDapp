@@ -1,0 +1,89 @@
+.MyIPs {
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.MyIPs h1 {
+	font-weight: normal;
+	text-align: center;
+	margin-bottom: 0.4rem;
+}
+
+.MyIPs .subtitle {
+	text-align: center;
+	color: var(--sds-clr-gray-08);
+	margin-bottom: 2rem;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+.ipCard {
+	cursor: pointer;
+	transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.ipCard:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 24px -6px var(--sds-clr-lilac-06);
+}
+
+.ipCard h3 {
+	margin: 0 0 0.4rem;
+	font-size: 1rem;
+}
+
+.ipCard .meta {
+	font-size: 0.78rem;
+	color: var(--sds-clr-gray-07);
+	margin-bottom: 0.8rem;
+}
+
+.badge {
+	display: inline-block;
+	font-size: 0.72rem;
+	padding: 0.15rem 0.55rem;
+	border-radius: 99px;
+	font-weight: 600;
+	background: var(--sds-clr-lilac-02);
+	color: var(--sds-clr-lilac-10);
+	margin-right: 0.4rem;
+	margin-bottom: 0.4rem;
+}
+
+.badgeLicensed {
+	background: var(--sds-clr-green-02);
+	color: var(--sds-clr-green-10);
+}
+
+.hash {
+	font-family: "Inconsolata", monospace;
+	font-size: 0.72rem;
+	color: var(--sds-clr-gray-07);
+	word-break: break-all;
+	margin-top: 0.5rem;
+}
+
+.empty {
+	text-align: center;
+	padding: 3rem 1rem;
+	color: var(--sds-clr-gray-07);
+}
+
+.empty svg {
+	width: 48px;
+	height: 48px;
+	margin-bottom: 1rem;
+	color: var(--sds-clr-gray-05);
+}
+
+.topBar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 0.5rem;
+}

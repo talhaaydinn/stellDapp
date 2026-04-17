@@ -1,0 +1,127 @@
+.IPDetail {
+	max-width: 780px;
+	margin: 0 auto;
+}
+
+.header {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.header h1 {
+	font-weight: normal;
+	margin: 0;
+	flex: 1;
+}
+
+.infoGrid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.infoItem label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--sds-clr-gray-07);
+	display: block;
+	margin-bottom: 0.25rem;
+}
+
+.infoItem p {
+	margin: 0;
+	font-size: 0.9rem;
+}
+
+.hash {
+	font-family: "Inconsolata", monospace;
+	font-size: 0.78rem;
+	word-break: break-all;
+	color: var(--sds-clr-green-10);
+	background: var(--sds-clr-gray-02);
+	padding: 0.6rem 0.85rem;
+	border-radius: 8px;
+	border: 1px solid var(--sds-clr-gray-04);
+}
+
+.badge {
+	display: inline-block;
+	font-size: 0.78rem;
+	padding: 0.2rem 0.65rem;
+	border-radius: 99px;
+	font-weight: 600;
+	background: var(--sds-clr-lilac-02);
+	color: var(--sds-clr-lilac-10);
+}
+
+.badgeLicensed {
+	background: var(--sds-clr-green-02);
+	color: var(--sds-clr-green-10);
+}
+
+.sectionTitle {
+	font-size: 1rem;
+	font-weight: 600;
+	margin: 0 0 1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.licenseForm {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.licenseForm input,
+.licenseForm select {
+	padding: 0.6rem 0.8rem;
+	border-radius: 8px;
+	border: 1px solid var(--sds-clr-gray-06);
+	background: var(--sds-clr-gray-01);
+	color: var(--sds-clr-gray-12);
+	font-size: 0.9rem;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.licenseRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.6rem 0;
+	border-bottom: 1px solid var(--sds-clr-gray-03);
+	font-size: 0.88rem;
+}
+
+.licenseRow:last-child {
+	border-bottom: none;
+}
+
+.errorMsg {
+	color: var(--sds-clr-red-10);
+	font-size: 0.85rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	background: var(--sds-clr-red-01);
+	border: 1px solid var(--sds-clr-red-06);
+}
+
+.notOwner {
+	font-size: 0.82rem;
+	color: var(--sds-clr-gray-07);
+	font-style: italic;
+}
+
+.githubLink {
+	font-size: 0.85rem;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
