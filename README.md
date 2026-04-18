@@ -3,9 +3,11 @@
 A decentralised intellectual property (IP) registration and licensing platform built on the **Stellar** blockchain using **Soroban** smart contracts and a **React / TypeScript / Vite** frontend.
 
 Users upload any digital file (code, design, content, …). The browser computes its **SHA-256 hash** locally — the file itself never leaves the device — and writes the hash to the Stellar ledger via a Soroban contract, creating an immutable, timestamped proof of authorship. Owners can then grant or revoke typed licences to any Stellar address.
+---
 
 <img width="1854" height="724" alt="image" src="https://github.com/user-attachments/assets/12449822-4a3e-4d99-bfa2-bd7d1c415def" />
 
+---
 
 <img width="862" height="797" alt="image" src="https://github.com/user-attachments/assets/d3a898f0-d736-404a-8a5b-733d1eec50f0" />
 
