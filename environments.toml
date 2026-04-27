@@ -13,6 +13,10 @@ fungible_allowlist_example = { client = true, constructor_args = "--name Example
 nft_enumerable_example = { client = true, constructor_args = "--uri https://example.com/nft/ --name ExampleNFT --symbol ENFT --owner me" }
 
 # Rather than in one list, TOML allows specifying contracts in their own "sections"
+[development.contracts.royalty_marketplace]
+client = true
+constructor_args = "--admin me"
+
 [development.contracts.guess_the_number]
 # Generate a contract client (NPM package) for this contract. This means:
 #   - compile (build) the contract source to Wasm

@@ -37,6 +37,7 @@ Users upload any digital file (code, design, content, …). The browser computes
 - **Immutable timestamping** — SHA-256 digest stored on-chain; proves who registered what and when.
 - **Deduplication** — the same file hash cannot be registered twice.
 - **Licence management** — four licence tiers (ViewOnly / Personal / OpenSource / Commercial) granted per-address; revocable at any time by the owner.
+- **Royalty Marketplace** — IP owners can list their works for sale with a configurable royalty rate; buyers pay in XLM directly on-chain.
 - **GitHub integration** — optionally link a repo URL to a registration.
 - **Privacy-preserving** — only the hash is on-chain; file contents stay on the user's device.
 - **Multi-wallet support** — Freighter, LOBSTR, xBull, Albedo, Rabet, HOT Wallet, Hana, Klever.
@@ -63,6 +64,12 @@ Soroban Contract  (contracts/ip-registry/src/lib.rs)
                    owner index (Vec<ip_id>)
   grant_license ──► persistent storage (LicenseRecord)
   revoke_license / get_license
+
+Soroban Contract  (contracts/royalty-marketplace/src/lib.rs)
+  list_ip      ──► persistent storage (Listing)
+  purchase     ──► XLM transfer (buyer → owner) + PurchaseRecord
+  update_listing / delist_ip
+  get_listing / get_purchases / purchase_count
 ```
 
 ---
@@ -85,10 +92,15 @@ Soroban Contract  (contracts/ip-registry/src/lib.rs)
 ```
 web3-ip-registry/
 ├── contracts/
-│   └── ip-registry/
+│   ├── ip-registry/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       └── lib.rs          ← IP registration & licensing contract
+│   └── royalty-marketplace/
 │       ├── Cargo.toml
 │       └── src/
-│           └── lib.rs          ← Soroban smart contract
+│           ├── lib.rs          ← Royalty marketplace contract
+│           └── test.rs         ← Unit tests
 ├── src/
 │   ├── contracts/
 │   │   ├── ip_registry.ts      ← Contract client (RPC calls)
@@ -355,6 +367,89 @@ pub fn revoke_license(env: Env, ip_id: u64, licensee: Address)
 
 ```rust
 pub fn get_license(env: Env, ip_id: u64, licensee: Address) -> Option<LicenseRecord>
+```
+
+---
+
+## Royalty Marketplace Contract
+
+The **Royalty Marketplace** (`contracts/royalty-marketplace/src/lib.rs`) lets IP owners list their registered works for sale with a configurable royalty rate. Payments are made in XLM directly on-chain.
+
+### How it works
+
+1. Owner calls `list_ip` with the `ip_id` (from IP Registry), a price in stroops, and a royalty rate in basis points.
+2. Any buyer calls `purchase` — the contract transfers the full price in XLM from the buyer to the owner.
+3. Owner can `update_listing` (change price/royalty) or `delist_ip` at any time.
+
+### Deploy
+
+```bash
+stellar contract build --package royalty-marketplace
+
+stellar contract deploy \
+  --wasm target/wasm32v1-none/release/royalty_marketplace.wasm \
+  --source me \
+  --network testnet \
+  -- --admin <YOUR_ADDRESS>
+```
+
+### API
+
+#### `list_ip`
+
+```rust
+pub fn list_ip(
+    env: Env,
+    ip_id: u64,        // from IP Registry
+    owner: Address,    // must sign
+    price: i128,       // in stroops (1 XLM = 10_000_000)
+    royalty_bps: u32,  // 0–10000 (100 bps = 1%)
+)
+```
+
+#### `purchase`
+
+```rust
+pub fn purchase(
+    env: Env,
+    ip_id: u64,
+    buyer: Address,    // must sign
+    xlm_token: Address // native XLM token contract address
+)
+```
+
+Transfers `price` XLM from buyer to owner and records the purchase.
+
+#### `update_listing`
+
+```rust
+pub fn update_listing(env: Env, ip_id: u64, new_price: i128, new_royalty_bps: u32)
+// caller must be the listing owner
+```
+
+#### `delist_ip`
+
+```rust
+pub fn delist_ip(env: Env, ip_id: u64)
+// caller must be the listing owner; sets active = false
+```
+
+#### `get_listing`
+
+```rust
+pub fn get_listing(env: Env, ip_id: u64) -> Option<Listing>
+```
+
+#### `get_purchases`
+
+```rust
+pub fn get_purchases(env: Env, ip_id: u64) -> Vec<PurchaseRecord>
+```
+
+#### `purchase_count`
+
+```rust
+pub fn purchase_count(env: Env) -> u64
 ```
 
 ---
