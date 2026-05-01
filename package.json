@@ -22,13 +22,13 @@
     "@stellar/design-system": "^3.2.7",
     "@stellar/stellar-sdk": "^14.4.3",
     "@stellar/stellar-xdr-json": "^23.0.0",
-    "@tanstack/react-query": "^5.90.17",
+    "@tanstack/react-query": "^5.100.1",
     "@theahaco/contract-explorer": "^1.1.0",
     "@theahaco/ts-config": "^1.2.0",
     "lossless-json": "^4.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.12.0",
+    "react-router-dom": "^7.14.2",
     "zod": "^4.3.5"
   },
   "devDependencies": {
@@ -47,7 +47,7 @@
     "prettier": "^3.8.0",
     "typescript": "~5.9.3",
     "vite": "^7.3.1",
-    "vite-plugin-node-polyfills": "^0.25.0",
+    "vite-plugin-node-polyfills": "^0.26.0",
     "vite-plugin-wasm": "^3.5.0"
   },
   "lint-staged": {
